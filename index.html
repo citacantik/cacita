@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan | Cacita Nuraeni & Mark lee nct</title>
+
+    <!-- Google Fonts: Parisienne (Romantis) & Montserrat (Formal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Parisienne&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- Variabel Warna Tema Pink --- */
+        :root {
+            --pink-utama: #f7a8c5;
+            --pink-lembut: #fdf2f6;
+            --pink-gelap: #e889a7;
+            --emas: #d4af37;
+            --abu-abu: #555;
+            --putih: #ffffff;
+        }
+
+        /* --- Gaya Umum & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--pink-lembut);
+            color: var(--abu-abu);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Animasi --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(0.9); }
+            20%, 40%, 60%, 80% { transform: scale(1.1); }
+            50%, 70% { transform: scale(1.05); }
+        }
+
+        /* Class untuk animasi scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Komponen Kartu --- */
+        .invitation-card {
+            background-color: var(--putih);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(247, 168, 197, 0.2);
+            overflow: hidden;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        /* --- Bagian Pembuka (Hero) --- */
+        .hero {
+            background: linear-gradient(135deg, var(--pink-utama), var(--pink-gelap));
+            color: var(--putih);
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s infinite linear;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h2 {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Parisienne', cursive;
+            font-size: 5rem;
+            font-weight: 400;
+            margin: 0;
+        }
+        .hero .ampersand {
+            font-family: 'Parisienne', cursive;
+            font-size: 4rem;
+            margin: 0 20px;
+            color: var(--emas);
+        }
+        .hero p {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        .hero i.fa-heart {
+            color: var(--emas);
+            animation: heartbeat 2s infinite;
+        }
+
+        /* --- Ayat Suci --- */
+        .verse-section {
+            text-align: center;
+            padding: 50px 40px;
+            background-color: #fcfcfc;
+        }
+        .verse-section p {
+            font-family: 'Montserrat', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--pink-gelap);
+            margin-bottom: 10px;
+        }
+        .verse-section .source {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- Isi Konten --- */
+        .content {
+            padding: 50px 40px;
+        }
+        .content h2 {
+            font-family: 'Parisienne', cursive;
+            font-size: 3rem;
+            color: var(--pink-gelap);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* --- Profil Mempelai --- */
+        .bride-groom {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .profile {
+            flex-basis: 45%;
+        }
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--pink-utama);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+        .profile h3 {
+            font-family: 'Parisienne', cursive;
+            font-size: 2.5rem;
+            color: var(--abu-abu);
+            margin-bottom: 5px;
+        }
+        .profile .parents {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: #777;
+        }
+
+        /* --- Detail Acara --- */
+        .event-details {
+            background-color: var(--pink-lembut);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .event-item {
+            margin-bottom: 25px;
+        }
+        .event-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-gelap);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .event-item p {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+        }
+        .event-item i {
+            color: var(--pink-utama);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* --- Galeri Foto --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .gallery img:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* --- Penutup --- */
+        .closing {
+            text-align: center;
+            margin-top: 40px;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* --- Tombol Musik --- */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--pink-utama);
+            color: var(--putih);
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+        }
+        .music-toggle:hover {
+            background-color: var(--pink-gelap);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero .ampersand { font-size: 3rem; }
+            .bride-groom { flex-direction: column; gap: 30px; }
+            .content { padding: 30px 20px; }
+            .verse-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" src="Sampai Jadi Debu (Menampilkan Gardika Gigih)_musicaldown.com_1764216453.mp3" loop></audio>
+    
+    <div class="container">
+        <div class="invitation-card">
+            
+            <!-- BAGIAN PEMBUKA -->
+            <header class="hero">
+                <div class="hero-content">
+                    <h2>The Wedding Of</h2>
+                    <h1>Cacita Nuraeni<span class="ampersand"></span> </h1>
+                    <h1>& Mark lee NCT<span class="ampersand"> </span> </h1>
+                    <p>Kami mengundang Anda untuk berbagi kebahagiaan kami <i class="fa-solid fa-heart"></i></p>
+                </div>
+            </header>
+
+            <!-- AYAT SUCI -->
+            <section class="verse-section fade-in-section">
+                <p>"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram kepadanya. Dan Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir."</p>
+                <p class="source">(QS. Ar-Rum: 21)</p>
+            </section>
+
+            <div class="content">
+                
+                <!-- PROFIL MEMPELAI -->
+                <section class="fade-in-section">
+                    <h2>Maha Suci Allah</h2>
+                    <div class="bride-groom">
+                        <div class="profile">
+                            <!-- Ganti URL_FOTO_CACITA -->
+                            <img src="aku.jpg" alt="Cacita" class="profile-img">
+                            <h3>Cacita Nuraeni</h3>
+                            <p>Putri dari</p>
+                            <p class="parents">Bapak Ajat & Ibu siti </p>
+                        </div>
+                        <div class="profile">
+                            <!-- Ganti URL_FOTO_MARK -->
+                            <img src="pcr.jpeg" alt="Mark" class="profile-img">
+                            <h3>Mark Lee</h3>
+                            <p>Putra dari</p>
+                            <p class="parents">Bapak John & Ibu Jane</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DETAIL ACARA -->
+                <section class="event-details fade-in-section">
+                    <h2 style="margin-top:0; font-family: 'Montserrat', sans-serif; font-size: 2rem;">Detail Acara</h2>
+                    
+                    <div class="event-item">
+                        <h4>Akad Nikah <i class="fa-solid fa-ring"></i></h4>
+                        <p><i class="fa-solid fa-calendar-days"></i> Sabtu, 14 Juni 2025</p>
+                        <p><i class="fa-solid fa-clock"></i> 09.00 WIB - Selesai</p>
+                        <p><i class="fa-solid fa-location-dot"></i> Masjid Raya, Jakarta</p>
+                    </div>
+
+                    <div class="event-item">
+                        <h4>Resepsi <i class="fa-solid fa-champagne-glasses"></i></h4>
+                        <p><i class="fa-solid fa-calendar-days"></i> Sabtu, 14 Juni 2025</p>
+                        <p><i class="fa-solid fa-clock"></i> 11.00 WIB - 14.00 WIB</p>
+                        <p><i class="fa-solid fa-location-dot"></i> The Golden Hall Ballroom, Jakarta</p>
+                    </div>
+                </section>
+
+                <!-- GALERI FOTO -->
+                <section class="fade-in-section">
+                    <h2>Momen Bahagia</h2>
+                    <div class="gallery">
+                        <!-- Ganti URL_FOTO_PREWEDDING -->
+                        <img src="preweding.jpg" alt="Prewedding 1">
+                        <img src="preweding.jpg" alt="Prewedding 2">
+                        <img src="preweding.jpg" alt="Prewedding 3">
+                        <img src="preweding.jpg" alt="Prewedding 4">
+                    </div>
+                </section>
+
+                <!-- PENUTUP -->
+                <section class="closing fade-in-section">
+                    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami</p>
+                    <p>apabila Bapak/Ibu/Saudara/i berkenan hadir</p>
+                    <p>untuk memberikan doa restu kepada kami.</p>
+                </section>
+            </div>
+
+            <footer class="footer">
+                &copy; 2025 Pernikahan Cacita & Mark. All Rights Reserved.
+            </footer>
+        </div>
+    </div>
+
+    <button class="music-toggle" onclick="toggleMusic()"><i class="fa-solid fa-music"></i></button>
+
+    <script>
+        // --- SCRIPT UNTUK ANIMASI SAAT SCROLL ---
+        const sections = document.querySelectorAll('.fade-in-section');
+
+        const options = {
+            root: null, // relative to the viewport
+            threshold: 0.1, // 10% of the element is visible
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, options);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+
+        // --- SCRIPT UNTUK MUSIK ---
+        const music = document.getElementById('background-music');
+        const musicBtn = document.querySelector('.music-toggle i');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.className = 'fa-solid fa-music';
+            } else {
+                music.play().then(e => {
+                    musicBtn.className = 'fa-solid fa-pause';
+                }).catch(error => {
+                    alert("Browser memerlukan izin untuk memutar musik. Silakan klik tombol sekali lagi.");
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+</html>
